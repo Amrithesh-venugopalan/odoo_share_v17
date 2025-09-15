@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="odoo_share.UserComment">
+        <div class="comment">
+            <div class="avatar">
+                <img t-att-src="'/web/image/res.users/' + props.data.author_id[0] + '/avatar_128'" alt="Avatar"/>
+            </div>
+            <div class="comment-content">
+                <div class="comment-body">
+                    <span class="user-name" t-esc="props.data.author_id[1]"/>
+                    <span class="comment-text" t-esc="props.data.comment"/>
+                </div>
+                <div class="comment-actions">
+                    <button class="like-button">
+                        <i class="fa fa-thumbs-up"></i>
+                        <span>18</span>
+                    </button>
+                    <button class="reply-button">Reply</button>
+                    <button class="reply-button" t-on-click="()=>this.fetchSubComments(props.data.id)">View Replies</button>
+                </div>
+                <div class="comment-header">
+                    <span class="timestamp">2h ago</span>
+                </div>
+            </div>
+        </div>
+        <div class="child-comments">
+            <t t-foreach="state.subComments" t-as="subComment" t-key="subComment.id">
+                <UserSubComment data="subComment"/>
+            </t>
+        </div>
+    </t>
+</templates>

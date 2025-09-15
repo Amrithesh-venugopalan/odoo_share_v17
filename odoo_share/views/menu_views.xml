@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="odoo_share_action" model="ir.actions.client">
+       <field name="name">Odoo Share</field>
+       <field name="tag">odoo_share_tag</field>
+    </record>
+    <menuitem id="odoo_share" name="OdooShare"/>
+    <menuitem name="Odoo Share" id="odoo_share_menu" parent="odoo_share"
+          action="odoo_share_action"/>
+    <menuitem id="post_menu" name="Posts" parent="odoo_share"
+              action="action_odoo_share_post"/>
+    <menuitem id="comment_menu" name="Comments" parent="odoo_share"
+              action="action_odoo_share_comment"/>
+</odoo>
+
+
+
+
+

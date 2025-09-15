@@ -1,0 +1,4 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_user_sub_comment,user_sub_comment,model_user_sub_comment,base.group_user,1,1,1,1
+access_user_comment,user_comment,model_user_comment,base.group_user,1,1,1,1
+access_user_post,user_post,model_user_post,base.group_user,1,1,1,1

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="odoo_share.UserPost">
+        <div class="social-post">
+            <div class="post-header">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <!-- Default avatar if no user image -->
+                        <i class="fa fa-user"/>
+                    </div>
+                    <div class="user-details">
+                        <div class="username" t-esc="props.data.author_id[1]"/>
+                        <div class="location">
+                            <i class="fa fa-map-marker"/>
+                            <span>Indonesia</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="post-options">
+                    <i class="fa fa-ellipsis-h"/>
+                </div>
+            </div>
+            <div class="post-image">
+                <img t-if="props.data.image" t-att-src="'data:image/png;base64,' + props.data.image" alt="Post Image"/>
+                <div t-else="" class="no-image">No Image</div>
+            </div>
+            <div class="post-actions">
+                <div class="action-buttons">
+                    <button class="btn-action like-btn" t-on-click="()=>this.likePost(props.userId,props.data.id)">
+                        <i t-if="props.data.liked_user_ids and props.data.liked_user_ids.includes(props.userId)"
+                           class="fa fa-heart" style="color: #ed4956;"/>
+                        <i t-else="" class="fa fa-heart-o"/>
+                    </button>
+                    <button class="btn-action comment-btn" t-on-click="()=>this.commentPost(props.data.id)">
+                        <i class="fa fa-comment-o"/>
+                    </button>
+                    <button class="btn-action share-btn">
+                        <i class="fa fa-share-alt"/>
+                    </button>
+                </div>
+                <div class="bookmark-button">
+                    <button class="btn-action">
+                        <i class="fa fa-bookmark-o"/>
+                    </button>
+                </div>
+            </div>
+            <div class="post-stats">
+                <div class="likes-count">
+                    <span>215</span>
+                    likes
+                </div>
+            </div>
+            <div class="post-content">
+                <div class="post-title" t-esc="props.data.name"/>
+                <div class="post-timestamp" t-esc="formatDate(props.data.timestamp)"/>
+            </div>
+            <div class="post-comments">
+                <div class="comment-count">View all <span>32</span> comments
+                </div>
+                <div class="share-count">
+                    <span>12</span>
+                    shares
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

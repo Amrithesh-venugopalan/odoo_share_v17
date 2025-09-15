@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="odoo_share.OdooShare">
+        <div class="odoo-share-main-container">
+            <div class="odoo-share-container" style="display:flex;">
+                <div class="post-container">
+                    <t t-foreach="state.posts" t-as="post" t-key="post.id">
+                        <UserPost userId="state.userId" data="post"/>
+                    </t>
+                </div>
+                <div class="comments-section">
+                    <h3 class="comments-title">Comments</h3>
+
+                    <!-- New comment input box -->
+                    <div class="comment-input-container">
+                        <div class="comment-input-wrapper">
+                            <textarea class="comment-input" placeholder="Add a comment..."></textarea>
+                            <button class="post-button">Post</button>
+                        </div>
+                    </div>
+                    <div class="comments-list">
+                        <div class="child-comments">
+                            <t t-foreach="state.comments" t-as="comment" t-key="comment.id">
+                            <UserComment data="comment"/>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

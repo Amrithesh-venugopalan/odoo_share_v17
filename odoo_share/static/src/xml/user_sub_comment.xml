@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="odoo_share.UserSubComment">
+        <div class="comment-container">
+            <div class="comment">
+                <div class="avatar">
+                    <img t-att-src="'/web/image/res.users/' + props.data.author_id[0] + '/avatar_128'" alt="Avatar"/>
+                </div>
+                <div class="comment-content">
+                    <div class="comment-body">
+                        <span class="user-name" t-esc="props.data.author_id[1]"/>
+                        <span class="comment-text" t-esc="props.data.comment"/>
+                    </div>
+                    <div class="comment-actions">
+                        <button class="like-button">
+                            <i class="fa fa-thumbs-up"></i>
+                            <span>18</span>
+                        </button>
+                        <button class="reply-button">Reply</button>
+                    </div>
+                    <div class="comment-header">
+                        <span class="timestamp">2h ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
